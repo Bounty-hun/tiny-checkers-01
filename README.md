@@ -1,5 +1,9 @@
 # tiny-checkers-01
 
+[![make.fun · tiny-checkers-01-run-20261201](https://make.fun/badge/tiny-checkers-01-run-20261201.svg)](https://make.fun/bounty/tiny-checkers-01-run-20261201?utm_source=github&utm_medium=readme&utm_campaign=tiny-checkers-01-run-20261201)
+[![rank](https://make.fun/badge/tiny-checkers-01-run-20261201/Bounty-hun/tiny-checkers-01/rank.svg)](https://make.fun/bounty/tiny-checkers-01-run-20261201/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=tiny-checkers-01-run-20261201)
+[![reward](https://make.fun/badge/tiny-checkers-01-run-20261201/Bounty-hun/tiny-checkers-01/reward.svg)](https://make.fun/bounty/tiny-checkers-01-run-20261201?utm_source=github&utm_medium=readme&utm_campaign=tiny-checkers-01-run-20261201)
+
 Engine English draughts (checkers) Python murni, ≤4096 byte, untuk bounty
 make.fun `tiny-checkers-01`.
 
@@ -15,36 +19,20 @@ Lisensi: MIT
 
 ## Cara kerja engine
 
-- Papan direpresentasikan sebagai bilangan bulat Python, satu bit per petak
-  gelap; operasi bitwise menggantikan loop per petak saat menguji langkah.
-- Dua tabel lompat dan langkah biasa dihitung sekali di awal, sehingga
-  pencarian hanya membaca tabel dan tidak membangun arah gerak berulang.
-- Pion hanya maju ke petak gelap kosong di depannya, sedangkan raja boleh
-  bergerak mundur; penangkapan wajib diambil sebelum langkah biasa.
-- Rangkaian tangkapan ganda diselesaikan dalam satu giliran: sesudah melompat,
-  mesin memeriksa lagi dari petak pendaratan apakah ada lompatan lanjutan.
-- Pencarian memakai alpha-beta dengan pemangkasan jendela, jadi cabang yang
-  tidak bisa mengubah hasil dipotong tanpa mengubah nilai akhir.
-- Transposition table berisi 262144 entri dan menyimpan skor plus kedalaman
-  terbaik tiap posisi, sehingga posisi yang terulang tidak dihitung ulang.
-- Urutan langkah didahulukan untuk tangkapan, lalu langkah pembunuh (killer)
-  dari saudara sebelumnya, lalu langkah dengan skor history tertinggi.
-- Killer moves dicatat per kedalaman, history menaikkan bobot langkah yang
-  berulang kali memangkas, dan keduanya hanya mengurutkan, bukan mengubah skor.
-- Quiescence memperdalam posisi yang masih gaduh: selama ada tangkapan yang
-  tersedia, pencarian berlanjut sampai posisi tenang sebelum dievaluasi.
-- Iterative deepening menaikkan kedalaman selangkah demi selangkah dalam
-  anggaran node 16000, jadi setiap kedalaman memakai hasil kedalaman sebelumnya.
-- Evaluasi memakai nilai material dasar pion dan raja, ditambah bonus posisi
-  dari tabel piece-square yang berbeda untuk pion dan raja.
-- Trade term menyesuaikan nilai tukar: unggul material membuat mesin lebih
-  suka menukar, tertinggal membuatnya menahan pertukaran.
-- Semua keputusan hanya bergantung pada jumlah node yang sudah dipakai,
-  bukan jam dinding, jadi dua kali jalan menghasilkan langkah yang sama.
-- Tanpa pemanggilan waktu, tanpa angka acak tanpa seed, dan tanpa masukan
-  dari luar selain posisi papan dari environment.
+- Papan = int Python, satu bit per petak gelap; bitwise ganti loop per petak.
+- Tabel langkah/lompat dihitung sekali di awal; pencarian tinggal baca tabel.
+- Pion maju ke petak gelap kosong; raja boleh mundur; tangkapan wajib dulu.
+- Tangkapan ganda tuntas satu giliran: cek lompatan lanjutan dari petak akhir.
+- Alpha-beta memangkas cabang yang tak mengubah hasil akhir.
+- Transposition table 262144 entri simpan skor + kedalaman tiap posisi.
+- Urutan langkah: tangkapan, lalu killer, lalu skor history tertinggi.
+- Killer per kedalaman, history menaikkan bobot langkah yang sering memangkas.
+- Quiescence: selama ada tangkapan, pencarian lanjut sampai posisi tenang.
+- Iterative deepening menaikkan kedalaman per langkah dalam budget 16000 node.
+- Eval: material pion/raja + bonus piece-square berbeda untuk pion dan raja.
+- Trade term: unggul material lebih suka menukar, tertinggal menahan tukar.
+- Keputusan hanya dari jumlah node terpakai, bukan jam dinding.
+- Tanpa waktu, tanpa acak tanpa seed, tanpa masukan selain posisi papan.
 - Total main.py 4093 byte, tiga byte di bawah batas 4096.
-- Grade-local trial-0: Elo 1044, skor 4 menang 16 seri 4 kalah melawan
-  baseline house depth 7, waktu hidup 286,4 detik dari batas 360 detik.
-- Sisa margin 1136 spare plies pada trial tersebut, artinya pencarian
-  hampir tidak pernah kehabisan anggaran node di tengah langkah.
+- Grade-local trial-0: Elo 1044, 4 menang 16 seri 4 kalah vs baseline depth 7,
+  hidup 286,4 detik dari batas 360, spare_plies 1136.
