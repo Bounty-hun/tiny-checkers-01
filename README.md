@@ -43,8 +43,7 @@ Lisensi: MIT
   bukan jam dinding, jadi dua kali jalan menghasilkan langkah yang sama.
 - Tanpa pemanggilan waktu, tanpa angka acak tanpa seed, dan tanpa masukan
   dari luar selain posisi papan dari environment.
-- Total main.py 4093 byte, tiga byte di bawah batas 4096, termasuk komentar
-  dan baris kosong yang masih tersisa di dalam file.
+- Total main.py 4093 byte, tiga byte di bawah batas 4096.
 - Grade-local trial-0: Elo 1044, skor 4 menang 16 seri 4 kalah melawan
   baseline house depth 7, waktu hidup 286,4 detik dari batas 360 detik.
 - Sisa margin 1136 spare plies pada trial tersebut, artinya pencarian
